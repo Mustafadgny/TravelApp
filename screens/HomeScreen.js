@@ -4,11 +4,23 @@ import { View, Text, Button, StyleSheet } from 'react-native';
 export default function HomeScreen({ navigation }) {
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>Home Screen</Text>
-            <Button
-                title="Go to Details"
-                onPress={() => navigation.navigate('Details')}
-            />
+            <Text style={styles.title}>Select a Destination</Text>
+
+            {/* Paris Butonu: Veri olarak Paris ve 5 puan gönderiyor */}
+            <View style={styles.buttonSpacer}>
+                <Button
+                    title="Go to Paris"
+                    onPress={() => navigation.navigate('Details', { place: 'Paris', rating: 5 })}
+                />
+            </View>
+
+            {/* London Butonu: Veri olarak London ve 4 puan gönderiyor */}
+            <View style={styles.buttonSpacer}>
+                <Button
+                    title="Go to London"
+                    onPress={() => navigation.navigate('Details', { place: 'London', rating: 4 })}
+                />
+            </View>
         </View>
     );
 }
@@ -19,8 +31,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    text: {
-        fontSize: 20,
+    title: {
+        fontSize: 24,
         marginBottom: 20,
+        fontWeight: 'bold',
+    },
+    buttonSpacer: {
+        marginVertical: 10,
+        width: '80%',
     }
 });
